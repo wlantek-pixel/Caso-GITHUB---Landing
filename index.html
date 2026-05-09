@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataMind — Inteligencia de Negocios & Machine Learning</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-deep: #030B1F;
+      --blue-dark: #071430;
+      --blue-mid: #0D2461;
+      --blue-core: #1A4CC8;
+      --blue-bright: #2563EB;
+      --blue-electric: #3B82F6;
+      --blue-glow: #60A5FA;
+      --blue-light: #BFDBFE;
+      --white: #FFFFFF;
+      --gray-100: #F0F4FF;
+      --gray-300: #94A3B8;
+      --gray-500: #64748B;
+      --accent-cyan: #06B6D4;
+      --accent-indigo: #6366F1;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--blue-deep);
+      color: var(--white);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.2rem 6vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(3,11,31,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(37,99,235,0.15);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span { color: var(--blue-electric); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--gray-300);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: var(--blue-bright);
+      color: var(--white);
+      border: none;
+      padding: 0.6rem 1.4rem;
+      border-radius: 6px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .nav-cta:hover { background: var(--blue-electric); transform: translateY(-1px); }
+
+    /* STORY SCROLL SECTIONS */
+    .flow-section {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .flow-inner {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transform-origin: bottom left;
+      will-change: transform;
+    }
+
+    /* HERO */
+    #hero {
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, #0D2461 0%, var(--blue-deep) 70%);
+    }
+
+    .hero-inner {
+      padding: 12rem 6vw 6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 2rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(37,99,235,0.15);
+      border: 1px solid rgba(37,99,235,0.3);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      color: var(--blue-glow);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--blue-glow);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.5); }
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      max-width: 900px;
+    }
+
+    h1 .accent { color: var(--blue-electric); }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--gray-300);
+      max-width: 560px;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--blue-bright);
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      border: none;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--blue-electric); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .btn-outline:hover { border-color: rgba(255,255,255,0.5); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-stat { text-align: center; }
+    .hero-stat .num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--blue-electric);
+    }
+    .hero-stat .lbl {
+      font-size: 0.8rem;
+      color: var(--gray-300);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* GRID VISUAL HERO */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(37,99,235,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37,99,235,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* SECTION TITLES */
+    .section-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--blue-electric);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--gray-300);
+      font-size: 1.05rem;
+      max-width: 520px;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* SERVICIOS */
+    #servicios {
+      background: var(--blue-dark);
+    }
+
+    #servicios .flow-inner {
+      padding: 8rem 6vw;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+
+    .service-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(37,99,235,0.2);
+      border-radius: 16px;
+      padding: 2.5rem;
+      transition: border-color 0.3s, transform 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue-bright), var(--accent-cyan));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .service-card:hover { border-color: rgba(37,99,235,0.5); transform: translateY(-4px); }
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      background: rgba(37,99,235,0.15);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .service-card p {
+      color: var(--gray-300);
+      line-height: 1.7;
+      font-size: 0.95rem;
+      font-weight: 300;
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      background: rgba(37,99,235,0.12);
+      color: var(--blue-light);
+      border: 1px solid rgba(37,99,235,0.25);
+    }
+
+    /* SECTORES */
+    #sectores {
+      background: var(--blue-deep);
+    }
+
+    #sectores .flow-inner {
+      padding: 8rem 6vw;
+    }
+
+    .sectores-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 4rem;
+      align-items: start;
+    }
+
+    .sector-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      padding: 2.5rem;
+      transition: border-color 0.3s;
+    }
+
+    .sector-card:hover { border-color: rgba(37,99,235,0.3); }
+
+    .sector-icon-wrap {
+      width: 64px; height: 64px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sector-fin { background: rgba(6,182,212,0.1); }
+    .sector-com { background: rgba(99,102,241,0.1); }
+
+    .sector-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .sector-card p {
+      color: var(--gray-300);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .sector-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .sector-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--gray-300);
+    }
+
+    .sector-list li::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--blue-electric);
+      flex-shrink: 0;
+    }
+
+    /* PROCESO */
+    #proceso {
+      background: var(--blue-dark);
+    }
+
+    #proceso .flow-inner {
+      padding: 8rem 6vw;
+    }
+
+    .timeline {
+      display: flex;
+      gap: 0;
+      margin-top: 4rem;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 32px;
+      left: 40px; right: 40px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(37,99,235,0.5), var(--blue-electric), rgba(37,99,235,0.5));
+    }
+
+    .timeline-step {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .step-num {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--blue-dark);
+      border: 2px solid var(--blue-bright);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--blue-electric);
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .timeline-step:hover .step-num {
+      background: var(--blue-bright);
+      color: var(--white);
+    }
+
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-desc {
+      font-size: 0.82rem;
+      color: var(--gray-300);
+      line-height: 1.6;
+      padding: 0 0.5rem;
+    }
+
+    /* METRICAS */
+    #metricas {
+      background: linear-gradient(135deg, #0D2461 0%, #030B1F 60%);
+      position: relative;
+    }
+
+    #metricas::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 50%, rgba(37,99,235,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 50%, rgba(6,182,212,0.06) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    #metricas .flow-inner {
+      padding: 8rem 6vw;
+      align-items: center;
+      text-align: center;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+      width: 100%;
+    }
+
+    .metric-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(37,99,235,0.2);
+      border-radius: 16px;
+      padding: 2.5rem 1.5rem;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .metric-card:hover { transform: translateY(-6px); border-color: rgba(37,99,235,0.5); }
+
+    .metric-num {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--blue-electric);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+
+    .metric-label {
+      font-size: 0.9rem;
+      color: var(--gray-300);
+      font-weight: 300;
+    }
+
+    /* CTA FINAL */
+    #contacto {
+      background: var(--blue-deep);
+    }
+
+    #contacto .flow-inner {
+      padding: 8rem 6vw;
+      align-items: center;
+    }
+
+    .cta-box {
+      background: rgba(13,36,97,0.5);
+      border: 1px solid rgba(37,99,235,0.3);
+      border-radius: 24px;
+      padding: 4rem;
+      max-width: 700px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-box p {
+      color: var(--gray-300);
+      margin-bottom: 2.5rem;
+      font-size: 1rem;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-input {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus { border-color: var(--blue-bright); }
+    .form-input::placeholder { color: var(--gray-500); }
+
+    .form-input.full { grid-column: 1 / -1; }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--blue-bright);
+      color: var(--white);
+      border: none;
+      padding: 1rem;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-submit:hover { background: var(--blue-electric); transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer {
+      background: rgba(0,0,0,0.4);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 3rem 6vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .footer-logo span { color: var(--blue-electric); }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: var(--gray-300);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-copy {
+      color: var(--gray-500);
+      font-size: 0.8rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .sectores-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+      .metrics-grid { grid-template-columns: 1fr 1fr; }
+      .timeline { flex-direction: column; gap: 2rem; }
+      .timeline::before { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+      .cta-box { padding: 2rem; }
+      footer { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .metrics-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Data<span>Mind</span></div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#sectores">Sectores</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#metricas">Resultados</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Contáctanos</button>
+</nav>
+
+<!-- HERO -->
+<section class="flow-section" id="hero">
+  <div class="hero-grid"></div>
+  <div class="flow-inner hero-inner">
+    <div class="hero-badge">BI · Machine Learning · Decisiones Inteligentes</div>
+    <h1>Transforma tus datos en <span class="accent">ventaja competitiva</span></h1>
+    <p class="hero-tagline">Soluciones de Inteligencia de Negocios y Agentes de Machine Learning diseñadas para el sistema financiero y entidades comerciales.</p>
+    <div class="hero-btns">
+      <a href="#servicios" class="btn-primary">Conoce nuestros servicios</a>
+      <a href="#contacto" class="btn-outline">Hablar con un experto</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num" data-target="50">0</div>
+        <div class="lbl">Proyectos entregados</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num" data-target="30">0</div>
+        <div class="lbl">Clientes activos</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num" data-target="98">0</div>
+        <div class="lbl">% Satisfacción</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num" data-target="200">0</div>
+        <div class="lbl">% ROI promedio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="flow-section" id="servicios">
+  <div class="flow-inner">
+    <div style="padding: 8rem 6vw;">
+      <p class="section-label">Nuestros Servicios</p>
+      <h2 class="section-title">Dos pilares,<br/>un solo objetivo</h2>
+      <p class="section-sub">Combinamos la potencia del análisis de datos con la inteligencia artificial para que tu organización tome decisiones más rápidas y precisas.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">📊</div>
+          <h3>Inteligencia de Negocios</h3>
+          <p>Convertimos tus datos dispersos en dashboards ejecutivos, KPIs accionables y reportes que la gerencia entiende a primera vista.</p>
+          <div class="service-tags">
+            <span class="tag">Dashboards en tiempo real</span>
+            <span class="tag">KPIs estratégicos</span>
+            <span class="tag">Análisis descriptivo</span>
+            <span class="tag">Análisis predictivo</span>
+            <span class="tag">Power BI / Tableau</span>
+            <span class="tag">ETL & Data Warehouse</span>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🤖</div>
+          <h3>Agentes de Machine Learning</h3>
+          <p>Desplegamos modelos inteligentes que aprenden de tus datos, automatizan decisiones repetitivas y detectan oportunidades y riesgos antes que ocurran.</p>
+          <div class="service-tags">
+            <span class="tag">Modelos predictivos</span>
+            <span class="tag">Automatización inteligente</span>
+            <span class="tag">Detección de anomalías</span>
+            <span class="tag">NLP & procesamiento</span>
+            <span class="tag">Score crediticio</span>
+            <span class="tag">Forecasting</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORES -->
+<section class="flow-section" id="sectores">
+  <div class="flow-inner">
+    <div style="padding: 8rem 6vw;">
+      <p class="section-label">Sectores que Atendemos</p>
+      <h2 class="section-title">Expertise donde<br/>más importa</h2>
+      <p class="section-sub">Nuestra experiencia se concentra en los sectores donde los datos tienen mayor impacto estratégico y financiero.</p>
+      <div class="sectores-layout">
+        <div class="sector-card">
+          <div class="sector-icon-wrap sector-fin">🏦</div>
+          <h3>Sistema Financiero</h3>
+          <p>Soluciones diseñadas para la complejidad regulatoria y operativa del sector financiero ecuatoriano e internacional.</p>
+          <ul class="sector-list">
+            <li>Bancos y cooperativas de ahorro</li>
+            <li>Aseguradoras y reaseguradoras</li>
+            <li>Casas de valores y fondos</li>
+            <li>Fintech y billeteras digitales</li>
+            <li>Score crediticio con ML</li>
+            <li>Cumplimiento regulatorio automatizado</li>
+          </ul>
+        </div>
+        <div class="sector-card">
+          <div class="sector-icon-wrap sector-com">🏪</div>
+          <h3>Entidades Comerciales</h3>
+          <p>Análisis de negocio que impulsan ventas, optimizan inventario y mejoran la experiencia del cliente final.</p>
+          <ul class="sector-list">
+            <li>Retail y comercio electrónico</li>
+            <li>Distribución y logística</li>
+            <li>Manufactura e industria</li>
+            <li>Cadenas de restaurantes y franquicias</li>
+            <li>Análisis de cartera de clientes</li>
+            <li>Optimización de rutas y stock</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="flow-section" id="proceso">
+  <div class="flow-inner">
+    <div style="padding: 8rem 6vw;">
+      <p class="section-label">Metodología</p>
+      <h2 class="section-title">Proceso claro,<br/>resultados medibles</h2>
+      <p class="section-sub">Un flujo de trabajo estructurado que garantiza entrega de valor en cada etapa del proyecto.</p>
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="step-num">01</div>
+          <div class="step-title">Diagnóstico</div>
+          <p class="step-desc">Mapeamos tus fuentes de datos, procesos y objetivos estratégicos</p>
+        </div>
+        <div class="timeline-step">
+          <div class="step-num">02</div>
+          <div class="step-title">Modelado</div>
+          <p class="step-desc">Diseñamos la arquitectura de datos y los modelos analíticos</p>
+        </div>
+        <div class="timeline-step">
+          <div class="step-num">03</div>
+          <div class="step-title">Desarrollo</div>
+          <p class="step-desc">Construimos dashboards, pipelines y agentes de ML</p>
+        </div>
+        <div class="timeline-step">
+          <div class="step-num">04</div>
+          <div class="step-title">Implementación</div>
+          <p class="step-desc">Desplegamos en producción con transferencia de conocimiento</p>
+        </div>
+        <div class="timeline-step">
+          <div class="step-num">05</div>
+          <div class="step-title">Soporte</div>
+          <p class="step-desc">Monitoreo continuo, actualizaciones y mejora de modelos</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICAS -->
+<section class="flow-section" id="metricas">
+  <div class="flow-inner">
+    <div style="padding: 8rem 6vw; width: 100%; text-align: center;">
+      <p class="section-label">Nuestro Impacto</p>
+      <h2 class="section-title">Los números<br/>hablan solos</h2>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-num counter" data-target="50">0</div>
+          <div class="metric-label">Proyectos completados</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num counter" data-target="30">0</div>
+          <div class="metric-label">Clientes satisfechos</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num counter" data-target="98">0</div>
+          <div class="metric-label">% Tasa de satisfacción</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num counter" data-target="200">0</div>
+          <div class="metric-label">% ROI promedio logrado</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="flow-section" id="contacto">
+  <div class="flow-inner" style="padding: 8rem 6vw; align-items: center;">
+    <div class="cta-box">
+      <p class="section-label" style="text-align:center;">Hablemos</p>
+      <h2>¿Listo para transformar tu negocio?</h2>
+      <p>Cuéntanos tu desafío. En menos de 24 horas un experto se pondrá en contacto contigo.</p>
+      <div class="form-grid">
+        <input class="form-input" type="text" placeholder="Nombre completo" />
+        <input class="form-input" type="text" placeholder="Empresa" />
+        <input class="form-input" type="email" placeholder="Correo electrónico" />
+        <input class="form-input" type="text" placeholder="Sector (financiero / comercial)" />
+        <textarea class="form-input full" rows="3" placeholder="¿Cuál es tu principal desafío con los datos?"></textarea>
+      </div>
+      <button class="btn-submit">Enviar mensaje →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Data<span>Mind</span></div>
+  <ul class="footer-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#sectores">Sectores</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 DataMind. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// Story Scroll effect
+const sections = document.querySelectorAll('.flow-section');
+sections.forEach((section, i) => {
+  const inner = section.querySelector('.flow-inner');
+  if (!inner) return;
+  gsap.set(section, { zIndex: i + 1 });
+  if (i > 0) {
+    gsap.set(inner, { rotation: 8, transformOrigin: 'bottom left' });
+    gsap.to(inner, {
+      rotation: 0,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: section,
+        start: 'top bottom',
+        end: 'top 25%',
+        scrub: true
+      }
+    });
+  }
+  if (i < sections.length - 1) {
+    ScrollTrigger.create({
+      trigger: section,
+      start: 'bottom bottom',
+      end: 'bottom top',
+      pin: true,
+      pinSpacing: false
+    });
+  }
+});
+
+// Hero entrance animation
+gsap.from('.hero-badge', { opacity: 0, y: 30, duration: 0.8, delay: 0.2 });
+gsap.from('h1', { opacity: 0, y: 50, duration: 0.9, delay: 0.4 });
+gsap.from('.hero-tagline', { opacity: 0, y: 30, duration: 0.8, delay: 0.6 });
+gsap.from('.hero-btns', { opacity: 0, y: 20, duration: 0.8, delay: 0.8 });
+gsap.from('.hero-stats', { opacity: 0, y: 20, duration: 0.8, delay: 1 });
+
+// Counter animation
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.dataset.target >= 98 ? '%' : '+';
+  let start = 0;
+  const duration = 1800;
+  const step = (timestamp) => {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target) + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+    else el.textContent = target + suffix;
+  };
+  requestAnimationFrame(step);
+}
+
+// Trigger counters on scroll
+document.querySelectorAll('.counter, .num[data-target]').forEach(el => {
+  ScrollTrigger.create({
+    trigger: el,
+    start: 'top 80%',
+    once: true,
+    onEnter: () => animateCounter(el)
+  });
+});
+
+// Cards entrance
+gsap.utils.toArray('.service-card, .sector-card, .metric-card').forEach((card, i) => {
+  gsap.from(card, {
+    opacity: 0,
+    y: 40,
+    duration: 0.7,
+    delay: i * 0.1,
+    scrollTrigger: {
+      trigger: card,
+      start: 'top 85%'
+    }
+  });
+});
+
+// Timeline steps
+gsap.utils.toArray('.timeline-step').forEach((step, i) => {
+  gsap.from(step, {
+    opacity: 0,
+    x: -20,
+    duration: 0.6,
+    delay: i * 0.12,
+    scrollTrigger: {
+      trigger: step,
+      start: 'top 85%'
+    }
+  });
+});
+
+ScrollTrigger.refresh();
+</script>
+</body>
+</html>
